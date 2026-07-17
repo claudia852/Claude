@@ -9,10 +9,14 @@ function LoginForm() {
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
+  const errorMessages: Record<string, string> = {
+    'geen-toegang': 'Dit e-mailadres heeft geen toegang. Neem contact op met je beheerder.',
+    'link-ongeldig': 'Deze inloglink is verlopen of al gebruikt. Vraag hieronder een nieuwe aan.',
+    'auth-onbereikbaar':
+      'De inlogserver is tijdelijk niet bereikbaar. Wacht een minuut en vraag een nieuwe link aan.',
+  };
   const [error, setError] = useState<string | null>(
-    params.get('error') === 'geen-toegang'
-      ? 'Dit e-mailadres heeft geen toegang. Neem contact op met je beheerder.'
-      : null
+    errorMessages[params.get('error') ?? ''] ?? null
   );
 
   async function submit(e: React.FormEvent) {

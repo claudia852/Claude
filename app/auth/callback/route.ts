@@ -25,10 +25,17 @@ export async function GET(request: Request) {
         },
       }
     );
-    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) {
-      const dest = isPlatformAdmin(data.user?.email) ? '/admin' : '/dashboard';
-      return NextResponse.redirect(`${origin}${dest}`);
+    try {
+      const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+      if (!error) {
+        const dest = isPlatformAdmin(data.user?.email) ? '/admin' : '/dashboard';
+        return NextResponse.redirect(`${origin}${dest}`);
+      }
+    } catch (e) {
+      // Auth-server niet bereikbaar (bijv. Supabase-project herstelt nog):
+      // nette melding op de loginpagina i.p.v. een servercrash.
+      console.error('auth/callback:', e);
+      return NextResponse.redirect(`${origin}/login?error=auth-onbereikbaar`);
     }
   }
 
