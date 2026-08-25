@@ -24,6 +24,19 @@ Stand: 15 juli 2026. ✅ = klaar · 👤 = actie Claudia · ⏳ = kan later, vó
    *Let op: tot het Resend-domein geverifieerd is komen mails alleen aan op
    claudia@nextlayerconcepts.com.*
 
+## Particuliere verkoop (€12,99 — website/LinkedIn/Instagram)
+
+- ✅ Koop-flow gebouwd: `/kopen` (landing + checkout), Mollie-betaling, webhook die na
+  betaling automatisch de deelnemer aanmaakt en de trainingslink mailt, particulier
+  certificaat (zonder bedrijfsvermelding, nummerreeks AIC-jjjj-IND-xxx), `/voorwaarden`
+  en `/privacy` (concept, juristreview)
+- 👤 **Migratie draaien**: `supabase/migration-particulier.sql` in de Supabase SQL-editor
+- 👤 **Mollie-account** aanmaken (mollie.com) → API key (eerst test_, later live_) als
+  `MOLLIE_API_KEY` in Netlify → redeploy
+- 👤 Resend-domeinverificatie is hiervoor een harde eis (mails moeten bij kopers aankomen)
+- ⚠️ Adverteer feitelijk: "de plicht geldt sinds 2 feb 2025 en moet aantoonbaar zijn" —
+  nooit "verplichte audit komt eraan" of "officieel erkend certificaat"
+
 ## Vóór de pilots (GroenWoon, Kyto, OriGENE)
 
 - ⏳ 👤 **Resend-domeinverificatie** — DNS-records toevoegen (Resend → Domains), daarna

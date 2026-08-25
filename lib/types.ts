@@ -9,6 +9,7 @@ export interface Company {
   plan: 'starter' | 'team' | 'groot';
   status: 'actief' | 'pilot' | 'gepauzeerd';
   sector: string | null;
+  is_open_inschrijving?: boolean;
   intake: Record<string, string> | null;
   beleid_vragen: QuizQuestion[] | null;
   cert_volgnummer: number;

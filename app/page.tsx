@@ -23,9 +23,12 @@ export default function Home() {
             AI-geletterdheidstraining (art. 4), een actueel AI-register, AI-beleid en een
             compliance-dossier op één knop.
           </p>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
             <Link href="/login" className="btn">
               Naar de beheeromgeving
+            </Link>
+            <Link href="/kopen" className="btn-outline">
+              Voor jezelf? Koop de training — €12,99
             </Link>
           </div>
         </div>

@@ -16,10 +16,12 @@ export default async function VerifyPage({ params }: { params: Promise<{ nummer:
   if (cert?.employees?.company_id) {
     const { data: company } = await db()
       .from('companies')
-      .select('naam')
+      .select('naam, is_open_inschrijving')
       .eq('id', cert.employees.company_id)
       .single();
-    companyNaam = company?.naam ?? null;
+    companyNaam = company?.is_open_inschrijving
+      ? 'Particuliere deelname'
+      : (company?.naam ?? null);
   }
 
   const status = cert ? certStatus(cert.verloopdatum) : null;

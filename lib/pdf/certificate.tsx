@@ -32,9 +32,9 @@ function CertificateDoc({
             {employee.naam}
           </Text>
           <Text style={{ fontSize: 11, marginBottom: 24 }}>
-            werkzaam bij {company.naam}
-            {employee.functie ? ` als ${employee.functie}` : ''}, de training{' '}
-            {training.titel} (versie {cert.training_versie}) met goed gevolg heeft afgerond.
+            {company.is_open_inschrijving
+              ? `de training ${training.titel} (versie ${cert.training_versie}) met goed gevolg heeft afgerond.`
+              : `werkzaam bij ${company.naam}${employee.functie ? ` als ${employee.functie}` : ''}, de training ${training.titel} (versie ${cert.training_versie}) met goed gevolg heeft afgerond.`}
           </Text>
 
           <View style={pdfStyles.hr} />
